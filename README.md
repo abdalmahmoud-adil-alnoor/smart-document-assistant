@@ -17,3 +17,7 @@ This repository contains the Smart Document Assistant project package (`smart-do
 ## Credit
 
 Created by **Abdalmahmoud** ([@abdalmahmoud-adil-alnoor](https://github.com/abdalmahmoud-adil-alnoor)).
+
+## Portfolio
+
+Project page: [Smart Document Assistant Platform by Abdalmahmoud Adil Alnoor Suliman](https://abdalmahmoud-adil.pages.dev/en/projects/smart-document-assistant/) · [Arabic project page](https://abdalmahmoud-adil.pages.dev/ar/projects/smart-document-assistant/) · [Portfolio](https://abdalmahmoud-adil.pages.dev/en/)
