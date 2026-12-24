@@ -1,0 +1,11 @@
+month,city,revenue,orders,satisfaction
+January,Riyadh,820000,4100,88
+February,Riyadh,905000,4450,90
+March,Riyadh,990000,4820,91
+April,Jeddah,640000,3200,87
+May,Jeddah,705000,3510,89
+June,Jeddah,760000,3780,92
+April,Dammam,410000,2050,86
+May,Dammam,455000,2240,88
+June,Dammam,502000,2465,90
+

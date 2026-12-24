@@ -1,0 +1,4 @@
+# Smart Document Assistant Platform by Abdalmahmoud Adil Alnoor Suliman
+# The platform itself uses only the Python standard library.
+# Pillow is optional and only regenerates the preview images.
+Pillow>=10.0

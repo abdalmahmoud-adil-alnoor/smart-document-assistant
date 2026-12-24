@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Document Assistant Platform</title>
+<meta name="description" content="Premium Arabic and English document intelligence by Abdalmahmoud Adil Alnoor Suliman. Local TF-IDF summaries, keywords, entities, questions, comparison and reports.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div><div class="bg-grid"></div>
+
+<section id="authView" class="auth-wrap">
+  <div class="auth-hero">
+    <div class="brand-mark">SD</div>
+    <p class="eyebrow" data-i18n="eyebrow">Premium document intelligence</p>
+    <h1 data-i18n="appTitle">Smart Document Assistant</h1>
+    <p class="hero-sub" data-i18n="heroSub">Summaries, keywords, entities, answers and comparisons for Arabic and English documents. Transparent local TF-IDF analysis, with no fake external model claims.</p>
+    <div class="hero-stats">
+      <div><b>2</b><span data-i18n="statLang">Languages, full RTL</span></div>
+      <div><b>5</b><span data-i18n="statFormats">File formats</span></div>
+      <div><b>100%</b><span data-i18n="statLocal">Local and private</span></div>
+    </div>
+    <div class="feature-pills">
+      <span data-i18n="pillSummary">Extractive summary</span><span data-i18n="pillQa">Ask your document</span>
+      <span data-i18n="pillCompare">Compare documents</span><span data-i18n="pillExport">Export reports</span>
+    </div>
+    <p class="credit">Abdalmahmoud Adil Alnoor Suliman · عبدالمحمود عادل النور سليمان</p>
+  </div>
+  <div class="auth-card glass">
+    <div class="row between">
+      <h2 id="authHeading" data-i18n="welcome">Welcome back</h2>
+      <button class="chip-btn" id="langToggleAuth" type="button">العربية</button>
+    </div>
+    <div class="demo-box">
+      <p data-i18n="demoHint">One click demo with five labelled sample documents</p>
+      <div class="row gap">
+        <button class="btn primary grow" id="demoUserBtn" type="button" data-i18n="demoUser">Demo user</button>
+        <button class="btn ghost grow" id="demoAdminBtn" type="button" data-i18n="demoAdmin">Demo admin</button>
+      </div>
+      <small>user@demo.local / User123! · admin@demo.local / Admin123!</small>
+    </div>
+    <form id="authForm">
+      <label id="nameField" class="hidden"><span data-i18n="name">Name</span>
+        <input id="authName" autocomplete="name" placeholder="Your name"></label>
+      <label><span data-i18n="email">Email</span>
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label><span data-i18n="password">Password</span>
+        <input id="authPassword" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+      <button class="btn primary wide" id="authSubmit" type="submit" data-i18n="signIn">Sign in</button>
+    </form>
+    <button class="link-btn" id="authModeToggle" type="button" data-i18n="needAccount">Need an account? Register</button>
+    <p class="privacy-note" data-i18n="privacy">Your documents stay in your own local database on this machine.</p>
+  </div>
+</section>
+
+<div id="appView" class="shell hidden">
+  <aside class="sidebar glass">
+    <div class="brand"><div class="brand-mark small">SD</div>
+      <div><b data-i18n="appTitleShort">Smart Documents</b>
+      <small>Abdalmahmoud Adil Alnoor Suliman</small></div></div>
+    <nav id="mainNav">
+      <button data-view="dashboard" class="active"><span>◈</span><span data-i18n="navDashboard">Dashboard</span></button>
+      <button data-view="library"><span>▦</span><span data-i18n="navLibrary">Library</span></button>
+      <button data-view="studio"><span>✦</span><span data-i18n="navStudio">New document</span></button>
+      <button data-view="compare"><span>⇄</span><span data-i18n="navCompare">Compare</span></button>
+      <button data-view="glossary"><span>文</span><span data-i18n="navGlossary">Glossary</span></button>
+      <button data-view="admin" id="adminNav" class="hidden"><span>♛</span><span data-i18n="navAdmin">Admin</span></button>
+    </nav>
+    <div class="side-card">
+      <b data-i18n="honestTitle">Honest analysis</b>
+      <p data-i18n="honestBody">Rule based and TF-IDF methods running locally. Summaries quote original sentences. Answers cite their source.</p>
+    </div>
+    <div class="side-credit">عبدالمحمود عادل النور سليمان<br>Abdalmahmoud Adil Alnoor Suliman</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar glass">
+      <div>
+        <h2 id="viewTitle">Dashboard</h2>
+        <p id="viewSubtitle" class="muted"></p>
+      </div>
+      <div class="row gap center">
+        <button class="icon-btn" id="notifBtn" type="button" title="Notifications">🔔<span id="notifBadge" class="badge hidden">0</span></button>
+        <button class="chip-btn" id="themeBtn" type="button">☀</button>
+        <button class="chip-btn" id="langToggle" type="button">العربية</button>
+        <div class="user-chip"><span id="userAvatar">A</span>
+          <div><b id="userName"></b><small id="userRole"></small></div></div>
+        <button class="btn ghost small-btn" id="logoutBtn" type="button" data-i18n="signOut">Sign out</button>
+      </div>
+    </header>
+
+    <section id="view-dashboard" class="view">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="grid-2">
+        <div class="card glass"><div class="row between"><h3 data-i18n="chartKeywords">Top keywords</h3><span class="tag">TF-IDF</span></div>
+          <canvas id="keywordChart" height="220"></canvas></div>
+        <div class="card glass"><div class="row between"><h3 data-i18n="chartMix">Library mix</h3><span class="tag" data-i18n="liveTag">Live</span></div>
+          <canvas id="mixChart" height="220"></canvas>
+          <div id="mixLegend" class="legend"></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card glass"><h3 data-i18n="recentDocs">Recent documents</h3><div id="recentDocs"></div></div>
+        <div class="card glass"><h3 data-i18n="activity">Activity history</h3><div id="historyList" class="timeline"></div></div>
+      </div>
+    </section>
+
+    <section id="view-library" class="view hidden">
+      <div class="card glass toolbar">
+        <input id="searchInput" class="grow" data-i18n-ph="searchPh" placeholder="Search title or content">
+        <select id="folderFilter"></select>
+        <select id="tagFilter"></select>
+        <select id="languageFilter">
+          <option value="" data-i18n="allLanguages">All languages</option>
+          <option value="english">English</option><option value="arabic">العربية</option>
+          <option value="mixed" data-i18n="mixed">Mixed</option>
+        </select>
+        <button class="btn primary" id="newDocBtn" type="button" data-i18n="newDocument">New document</button>
+      </div>
+      <div id="libraryGrid" class="doc-grid"></div>
+      <div id="libraryEmpty" class="empty glass hidden">
+        <div class="empty-icon">▦</div><h3 data-i18n="emptyTitle">No documents match</h3>
+        <p data-i18n="emptyBody">Try another search, or add a new document in the studio.</p>
+      </div>
+    </section>
+
+    <section id="view-studio" class="view hidden">
+      <div class="grid-studio">
+        <div class="card glass">
+          <h3 data-i18n="studioTitle">Document studio</h3>
+          <label><span data-i18n="docTitle">Title</span>
+            <input id="docTitle" data-i18n-ph="docTitlePh" placeholder="Quarterly sales report"></label>
+          <div class="row gap">
+            <label class="grow"><span data-i18n="folder">Folder</span>
+              <input id="docFolder" value="Inbox" list="folderList"><datalist id="folderList"></datalist></label>
+            <label class="grow"><span data-i18n="tags">Tags, comma separated</span>
+              <input id="docTags" placeholder="sales, report"></label>
+          </div>
+          <div id="dropZone" class="drop-zone">
+            <div class="drop-icon">⇪</div>
+            <b data-i18n="dropTitle">Drop a file or click to upload</b>
+            <p data-i18n="dropBody">txt, md, csv, docx and text based pdf. Scanned pdf files need OCR and are reported honestly.</p>
+            <input id="fileInput" type="file" accept=".txt,.md,.markdown,.csv,.docx,.pdf" class="hidden">
+          </div>
+          <label><span data-i18n="pasteText">Or paste text</span>
+            <textarea id="docContent" rows="12" data-i18n-ph="pastePh" placeholder="Paste your Arabic or English document here"></textarea></label>
+          <div class="row gap wrap">
+            <button class="btn primary grow" id="saveDocBtn" type="button" data-i18n="saveAnalyse">Save and analyse</button>
+            <button class="btn ghost" id="instantBtn" type="button" data-i18n="instantAnalyse">Instant preview</button>
+            <button class="btn ghost" id="sampleBtn" type="button" data-i18n="loadSample">Load a sample</button>
+          </div>
+          <p class="muted small" id="wordCounter"></p>
+        </div>
+        <div class="card glass" id="instantPanel">
+          <h3 data-i18n="instantTitle">Instant intelligence</h3>
+          <div id="instantResult"><p class="muted" data-i18n="instantHint">Paste text and choose instant preview, or save the document to unlock questions, comparison and export.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-detail" class="view hidden">
+      <button class="link-btn" id="backToLibrary" type="button">← <span data-i18n="backLibrary">Back to library</span></button>
+      <div class="card glass detail-head">
+        <div class="grow">
+          <div class="row gap wrap" id="detailTags"></div>
+          <h2 id="detailTitle"></h2>
+          <p class="muted" id="detailMeta"></p>
+        </div>
+        <div class="row gap wrap">
+          <select id="exportFormat">
+            <option value="html">HTML report</option><option value="md">Markdown</option><option value="json">JSON</option>
+          </select>
+          <button class="btn primary" id="exportBtn" type="button" data-i18n="exportReport">Export report</button>
+          <button class="btn danger" id="deleteDocBtn" type="button" data-i18n="deleteDoc">Delete</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="detailKpis"></div>
+      <div class="tabs" id="detailTabs">
+        <button data-tab="summary" class="active" data-i18n="tabSummary">Summary</button>
+        <button data-tab="insights" data-i18n="tabInsights">Insights</button>
+        <button data-tab="entities" data-i18n="tabEntities">Entities</button>
+        <button data-tab="ask" data-i18n="tabAsk">Ask</button>
+        <button data-tab="original" data-i18n="tabOriginal">Original</button>
+      </div>
+      <div id="tab-summary" class="tab-panel card glass"></div>
+      <div id="tab-insights" class="tab-panel card glass hidden"></div>
+      <div id="tab-entities" class="tab-panel card glass hidden"></div>
+      <div id="tab-ask" class="tab-panel card glass hidden">
+        <h3 data-i18n="askTitle">Ask this document</h3>
+        <p class="muted" data-i18n="askHint">Retrieval scoring finds the best original sentences and cites them. Weak matches are refused instead of invented.</p>
+        <div class="row gap">
+          <input id="questionInput" class="grow" data-i18n-ph="questionPh" placeholder="What is the revenue target?">
+          <button class="btn primary" id="askBtn" type="button" data-i18n="ask">Ask</button>
+        </div>
+        <div class="row gap wrap" id="suggestedQuestions"></div>
+        <div id="answerBox"></div>
+      </div>
+      <div id="tab-original" class="tab-panel card glass hidden">
+        <div class="row between"><h3 data-i18n="tabOriginal">Original</h3>
+          <button class="btn ghost small-btn" id="editDocBtn" type="button" data-i18n="editSave">Edit and save</button></div>
+        <textarea id="originalText" rows="18"></textarea>
+      </div>
+    </section>
+
+    <section id="view-compare" class="view hidden">
+      <div class="card glass">
+        <h3 data-i18n="compareTitle">Compare two documents</h3>
+        <p class="muted" data-i18n="compareHint">TF-IDF cosine similarity, vocabulary overlap, shared and unique terms, sentiment and language.</p>
+        <div class="row gap wrap">
+          <select id="compareFirst" class="grow"></select>
+          <span class="versus">⇄</span>
+          <select id="compareSecond" class="grow"></select>
+          <button class="btn primary" id="compareBtn" type="button" data-i18n="compare">Compare</button>
+        </div>
+        <div id="compareResult"></div>
+      </div>
+    </section>
+
+    <section id="view-glossary" class="view hidden">
+      <div class="card glass">
+        <h3 data-i18n="glossaryTitle">Arabic English glossary helper</h3>
+        <p class="muted" data-i18n="glossaryHint">A curated business and data glossary lookup. This is honestly not machine translation, and unknown words are shown as unknown.</p>
+        <textarea id="glossaryInput" rows="4" placeholder="revenue, customer satisfaction, dashboard"></textarea>
+        <div class="row gap">
+          <select id="glossaryDirection">
+            <option value="auto" data-i18n="autoDetect">Auto detect</option>
+            <option value="en-ar">English to Arabic</option>
+            <option value="ar-en">Arabic to English</option>
+          </select>
+          <button class="btn primary" id="glossaryBtn" type="button" data-i18n="lookup">Look up terms</button>
+        </div>
+        <div id="glossaryResult"></div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view hidden">
+      <div class="kpi-grid" id="adminKpis"></div>
+      <div class="card glass"><h3 data-i18n="adminUsers">Platform users</h3><div id="adminUsers"></div></div>
+    </section>
+
+    <footer class="footer">
+      Smart Document Assistant Platform · Abdalmahmoud Adil Alnoor Suliman · عبدالمحمود عادل النور سليمان
+    </footer>
+  </main>
+</div>
+
+<aside id="notifDrawer" class="drawer glass hidden">
+  <div class="row between"><h3 data-i18n="notifications">Notifications</h3>
+    <button class="icon-btn" id="closeNotif" type="button">×</button></div>
+  <div id="notifList"></div>
+</aside>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
